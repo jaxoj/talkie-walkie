@@ -6,7 +6,7 @@ const uint8_t DisplayController::DIGITS[10] = {
     0b01101101, 0b01111101, 0b00000111, 0b01111111, 0b01101111  // 5-9
 };
 
-DisplayController::DisplayController(uint8_t data, uint8_t clock, uint8_t latch) : dataPin(data), clockPin(clock), latchPin(latch), currentDigit(0), lastUpdate(0) {
+DisplayController::DisplayController(uint8_t data, uint8_t clock, uint8_t latch) : dataPin(data), latchPin(latch), clockPin(clock), currentDigit(0), lastUpdate(0) {
     for(int i=0; i<4; i++) buffer[i] = SEG_BLANK;
 }
 

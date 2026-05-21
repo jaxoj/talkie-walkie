@@ -14,20 +14,6 @@ AudioPlayer player;
 DisplayController display(DATA_PIN, CLOCK_PIN, LATCH_PIN);
 AppController app(radio, sampler, player, display);
 
-static void speaker_beep(uint16_t freqHz, uint16_t durationMs) {
-  // Simple blocking square wave on pin 9. Run only during setup (no ISRs active).
-  pinMode(9, OUTPUT);
-  unsigned long start = millis();
-  unsigned long halfPeriod = 500000UL / (uint32_t)freqHz; // microseconds
-  while ((millis() - start) < durationMs) {
-    digitalWrite(9, HIGH);
-    delayMicroseconds(halfPeriod);
-    digitalWrite(9, LOW);
-    delayMicroseconds(halfPeriod);
-  }
-  digitalWrite(9, LOW);
-}
-
 void setup()
 {
   Serial.begin(115200);

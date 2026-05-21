@@ -6,17 +6,17 @@ class RadioDriver : public IRadio
 {
 private:
     RF24 radio;
-    const byte address[6] = "RADIO";
+    const uint8_t address[6] = {'R', 'A', 'D', 'I', 'O', '\0'};
 
 public:
     RadioDriver(uint8_t cePin, uint8_t csnPin);
     void init() override;
     void setModeTX() override;
     void setModeRX() override;
-    bool transmit(const uint8_t* payload, uint8_t length) override;
-    bool enqueueTransmit(const uint8_t* payload, uint8_t length) override;
+    bool transmit(const uint8_t *payload, uint8_t length) override;
+    bool enqueueTransmit(const uint8_t *payload, uint8_t length) override;
     void process() override;
     bool hasData() override;
-    void receive(uint8_t* buffer, uint8_t length) override;
+    void receive(uint8_t *buffer, uint8_t length) override;
     void setChannel(uint8_t channel) override;
 };

@@ -1,5 +1,7 @@
 #pragma once
 
+#define ENABLE_FHSS 1  // Set to 1 to enable 3000ms frequency hopping. Set to 0 for standard fixed channel.
+
 // Hardware Pin Definitions
 #define CE_PIN 7
 #define CSN_PIN 8
