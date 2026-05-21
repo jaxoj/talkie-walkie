@@ -13,7 +13,12 @@ private:
     IDisplay& display;
 
     AppState currentState;
-    uint8_t currentChannel;
+
+    // FHSS Variables
+    uint8_t hopIndex;
+    unsigned long lastHopTime;
+    unsigned long lastRxTime;
+
     unsigned long displayTimeout;
     
     // Debounce state
@@ -23,6 +28,7 @@ private:
     static AppController* instance; // For ISR callbacks
 
     void changeChannel(int8_t direction, uint8_t source = 0);
+    void resetToIdle();
 
 public:
     AppController(IRadio& r, IAudioStream& s, IAudioStream& p, IDisplay& d);
