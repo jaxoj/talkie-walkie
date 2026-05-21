@@ -6,7 +6,7 @@ class RadioDriver : public IRadio
 {
 private:
     RF24 radio;
-    const uint8_t address[6] = { 'A', 'U', 'D', 'I', 'O', '\0' };
+    const byte address[6] = "RADIO";
 
 public:
     RadioDriver(uint8_t cePin, uint8_t csnPin);
