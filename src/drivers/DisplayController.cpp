@@ -41,10 +41,10 @@ void DisplayController::tick() {
         lastUpdate = micros();
         
         // Digit selection mask (assumes common cathode layout, shifting a LOW bit)
-        uint8_t digitMask = ~(1 << currentDigit); 
+        uint8_t digitMask = (1 << (3 - currentDigit)); 
         
         digitalWrite(latchPin, LOW);
-        shiftOut(dataPin, clockPin, MSBFIRST, buffer[currentDigit]); // Segments
+        shiftOut(dataPin, clockPin, MSBFIRST, ~buffer[currentDigit]); // Segments
         shiftOut(dataPin, clockPin, MSBFIRST, digitMask);            // Digit select
         digitalWrite(latchPin, HIGH);
 

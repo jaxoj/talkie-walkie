@@ -2,7 +2,8 @@
 
 #ifdef DEBUG
 
-struct DbgEvent {
+struct DbgEvent
+{
     uint8_t type;
     uint8_t a;
     uint8_t b;
@@ -46,7 +47,10 @@ void dbg_log_pkt_prepared_from_isr(const uint8_t *payload)
 void dbg_log_pkt_sent_from_isr(const uint8_t *payload, uint8_t result)
 {
     uint8_t sig = payload[0] ^ payload[16] ^ payload[31];
-    if (result) dbg_cnt_sent_ok++; else dbg_cnt_sent_fail++;
+    if (result)
+        dbg_cnt_sent_ok++;
+    else
+        dbg_cnt_sent_fail++;
     dbg_last_sent_sig = sig;
 }
 
@@ -80,59 +84,87 @@ void dbg_process()
 
     // Atomically capture and clear high-rate counters
     noInterrupts();
-    uint8_t prep = dbg_cnt_prep; dbg_cnt_prep = 0;
-    uint8_t sent_ok = dbg_cnt_sent_ok; dbg_cnt_sent_ok = 0;
-    uint8_t sent_fail = dbg_cnt_sent_fail; dbg_cnt_sent_fail = 0;
-    uint8_t recv = dbg_cnt_recv; dbg_cnt_recv = 0;
-    uint8_t drops = dbg_cnt_tx_drop; dbg_cnt_tx_drop = 0;
-    uint8_t lp = dbg_last_prep_sig; dbg_last_prep_sig = 0;
-    uint8_t ls = dbg_last_sent_sig; dbg_last_sent_sig = 0;
-    uint8_t lr = dbg_last_recv_sig; dbg_last_recv_sig = 0;
+    uint8_t prep = dbg_cnt_prep;
+    dbg_cnt_prep = 0;
+    uint8_t sent_ok = dbg_cnt_sent_ok;
+    dbg_cnt_sent_ok = 0;
+    uint8_t sent_fail = dbg_cnt_sent_fail;
+    dbg_cnt_sent_fail = 0;
+    uint8_t recv = dbg_cnt_recv;
+    dbg_cnt_recv = 0;
+    uint8_t drops = dbg_cnt_tx_drop;
+    dbg_cnt_tx_drop = 0;
+    uint8_t lp = dbg_last_prep_sig;
+    dbg_last_prep_sig = 0;
+    uint8_t ls = dbg_last_sent_sig;
+    dbg_last_sent_sig = 0;
+    uint8_t lr = dbg_last_recv_sig;
+    dbg_last_recv_sig = 0;
     uint8_t head = dbg_head;
     uint8_t tail = dbg_tail;
     interrupts();
 
-
-    if (prep || sent_ok || sent_fail || recv || drops) {
-        Serial.print("DBG STATS P:"); Serial.print(prep);
-        Serial.print(" S_OK:"); Serial.print(sent_ok);
-        Serial.print(" S_F:"); Serial.print(sent_fail);
-        Serial.print(" R:"); Serial.print(recv);
-        Serial.print(" DROP:"); Serial.print(drops);
-        Serial.print(" LP:0x"); Serial.print(lp, HEX);
-        Serial.print(" LS:0x"); Serial.print(ls, HEX);
-        Serial.print(" LR:0x"); Serial.println(lr, HEX);
+    if (prep || sent_ok || sent_fail || recv || drops)
+    {
+        Serial.print("DBG STATS P:");
+        Serial.print(prep);
+        Serial.print(" S_OK:");
+        Serial.print(sent_ok);
+        Serial.print(" S_F:");
+        Serial.print(sent_fail);
+        Serial.print(" R:");
+        Serial.print(recv);
+        Serial.print(" DROP:");
+        Serial.print(drops);
+        Serial.print(" LP:0x");
+        Serial.print(lp, HEX);
+        Serial.print(" LS:0x");
+        Serial.print(ls, HEX);
+        Serial.print(" LR:0x");
+        Serial.println(lr, HEX);
     }
 
     // Drain infrequent-event ring (channel changes, radio init)
     uint8_t idx = tail;
-    while (idx != head) {
+    while (idx != head)
+    {
         uint8_t etype = dbg_ring[idx].type;
         uint8_t ea = dbg_ring[idx].a;
         uint8_t eb = dbg_ring[idx].b;
         idx = (idx + 1) & DBG_RING_MASK;
 
-        switch (etype) {
-            case 0x10:
-                Serial.print("DBG RADIO INIT "); Serial.println(ea ? "OK" : "FAIL");
-                break;
-            case 0x11:
-                Serial.print("DBG RADIO CH SET "); Serial.println(ea);
-                break;
-            case 0x20: {
-                uint8_t prev = ea;
-                uint8_t packed = eb;
-                uint8_t next = packed & 0x7F;
-                uint8_t source = (packed >> 7) & 0x01;
-                Serial.print("DBG CH "); Serial.print(prev); Serial.print("->"); Serial.print(next);
-                Serial.print(" SRC="); Serial.println(source ? "UP" : "DOWN");
-                break;
-            }
-            default:
-                Serial.print("DBG EVT 0x"); Serial.print(etype, HEX);
-                Serial.print(" A="); Serial.print(ea);
-                Serial.print(" B="); Serial.println(eb);
-                break;
+        switch (etype)
+        {
+        case 0x10:
+            Serial.print("DBG RADIO INIT ");
+            Serial.println(ea ? "OK" : "FAIL");
+            break;
+        case 0x11:
+            Serial.print("DBG RADIO CH SET ");
+            Serial.println(ea);
+            break;
+        case 0x20:
+        {
+            uint8_t prev = ea;
+            uint8_t packed = eb;
+            uint8_t next = packed & 0x7F;
+            uint8_t source = (packed >> 7) & 0x01;
+            Serial.print("DBG CH ");
+            Serial.print(prev);
+            Serial.print("->");
+            Serial.print(next);
+            Serial.print(" SRC=");
+            Serial.println(source ? "UP" : "DOWN");
+            break;
+        }
+        default:
+            Serial.print("DBG EVT 0x");
+            Serial.print(etype, HEX);
+            Serial.print(" A=");
+            Serial.print(ea);
+            Serial.print(" B=");
+            Serial.println(eb);
+            break;
         }
     }
 

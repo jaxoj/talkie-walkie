@@ -17,11 +17,6 @@
 #define MIC_PIN 34 // ADC1_CH6
 #define SPK_PIN 26 // DAC2
 
-// FHSS Configuration
-#define HOP_INTERVAL_MS 3000
-const uint8_t HOP_TABLE[8] = {15, 27, 43, 58, 72, 89, 101, 118};
-#define HOP_TABLE_SIZE 8
-
 // Optional software debounce (ms)
 #ifndef BUTTON_SOFT_DEBOUNCE_MS
 #define BUTTON_SOFT_DEBOUNCE_MS 50 // Increased slightly for ESP32
