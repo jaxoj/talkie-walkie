@@ -1,6 +1,6 @@
 #pragma once
 
-#define ENABLE_FHSS 1  // Set to 1 to enable 3000ms frequency hopping. Set to 0 for standard fixed channel.
+#define ENABLE_FHSS 0 // Set to 1 to enable 3000ms frequency hopping. Set to 0 for standard fixed channel.
 
 // Hardware Pin Definitions
 #define CE_PIN 7
@@ -17,7 +17,7 @@
 
 // Audio Pins
 #define MIC_PIN A0 // ADC1_CH6
-#define SPK_PIN 10 // DAC2
+#define SPK_PIN 09 // DAC2
 
 // Optional software debounce (ms)
 #ifndef BUTTON_SOFT_DEBOUNCE_MS
